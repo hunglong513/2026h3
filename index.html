@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelson | UI/UX Designer & Frontend Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Font Awesome Icons (用於社群連結圖示) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入獨立的自訂樣式表 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            beige: '#FAF8F5',       /* 溫暖底色 */
+                            dark: '#1A110B',        /* 深棕底色 */
+                            accent: '#F39C12',      /* 橘金點綴色 */
+                            textDark: '#1E120B',    /* 網頁主要文字深色 */
+                            cardBg: '#FAFAF7',      /* 卡片淡色背景 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-beige text-brand-textDark font-sans">
+
+    <!-- 頂部通知提示元件 (取代原生 alert 彈窗，提供優質的使用者體驗) -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-[150%] transition-all duration-300 ease-out flex items-center p-4 mb-4 text-brand-beige bg-brand-dark rounded-lg shadow-2xl max-w-sm">
+        <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-green-500 bg-green-100 rounded-lg dark:bg-green-800 dark:text-green-200">
+            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"/>
+            </svg>
+        </div>
+        <div id="toast-message" class="ml-3 text-sm font-normal">成功送出訊息！</div>
+    </div>
+
+    <!-- 導覽列 -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-brand-beige/95 backdrop-blur-md py-4 px-6 md:px-16 flex items-center justify-between border-b border-brand-dark/5">
+        <a href="#" class="text-2xl font-black tracking-widest hover:opacity-80 transition-opacity">
+            Nelson
+        </a>
+        
+        <!-- 桌機版選單 -->
+        <nav class="hidden md:flex items-center space-x-10 text-sm font-medium">
+            <a href="#services" class="hover:text-brand-accent transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brand-accent hover:after:w-full after:transition-all">服務項目</a>
+            <a href="#projects" class="hover:text-brand-accent transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brand-accent hover:after:w-full after:transition-all">專案作品</a>
+            <a href="#blogs" class="hover:text-brand-accent transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brand-accent hover:after:w-full after:transition-all">部落格</a>
+            <a href="#contact" class="px-6 py-2 border border-brand-dark rounded-full hover:bg-brand-dark hover:text-brand-beige transition-all">與我聯絡</a>
+        </nav>
+        
+        <!-- 手機版漢堡選單按鈕 -->
+        <button id="menu-btn" class="md:hidden text-brand-textDark focus:outline-none p-2" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- 手機版側邊選單 -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-64 bg-brand-beige z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col p-8 space-y-6">
+        <div class="flex justify-end">
+            <button id="close-menu-btn" class="text-brand-textDark p-2 focus:outline-none">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <a href="#services" class="text-lg font-bold border-b border-brand-dark/10 pb-2 hover:text-brand-accent transition-colors">服務項目</a>
+        <a href="#projects" class="text-lg font-bold border-b border-brand-dark/10 pb-2 hover:text-brand-accent transition-colors">專案作品</a>
+        <a href="#blogs" class="text-lg font-bold border-b border-brand-dark/10 pb-2 hover:text-brand-accent transition-colors">部落格</a>
+        <a href="#contact" class="text-lg font-bold border-b border-brand-dark/10 pb-2 hover:text-brand-accent transition-colors">與我聯絡</a>
+    </div>
+
+    <!-- 首頁 Banner 區 (Hero Section) - 使用 overflow-hidden 的局部區塊，絕不溢出到最外層 -->
+    <section class="relative overflow-hidden min-h-screen pt-28 pb-16 px-6 md:px-16 flex flex-col lg:flex-row items-center justify-between max-w-7xl mx-auto gap-12">
+        
+        <!-- 背景裝飾抽象圖 (全部放在此 Section 內，設定正確的 max-w 以防 RWD 破版) -->
+        <div class="absolute inset-0 pointer-events-none select-none z-0">
+            <img class="absolute top-[8%] left-[2%] w-16 md:w-24 animate-float opacity-80" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_1.png" alt="Decora 1" onerror="this.style.display='none'">
+            <img class="absolute top-[18%] right-[35%] w-14 md:w-20 animate-float opacity-70" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_2.png" alt="Decora 2" onerror="this.style.display='none'">
+            <img class="absolute top-[48%] left-[1%] w-12 md:w-16 animate-spin-slow opacity-60" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_3.png" alt="Decora 3" onerror="this.style.display='none'">
+            <img class="absolute bottom-[15%] right-[2%] w-16 md:w-24 animate-spin-slow opacity-80" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_4.png" alt="Decora 4" onerror="this.style.display='none'">
+            <img class="absolute bottom-[8%] left-[25%] w-14 md:w-20 animate-float-delayed opacity-80" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_5.png" alt="Decora 5" onerror="this.style.display='none'">
+            <img class="absolute top-[68%] right-[38%] w-16 md:w-20 animate-float opacity-70" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_decora_6.png" alt="Decora 6" onerror="this.style.display='none'">
+        </div>
+
+        <!-- 左側自我介紹文字 -->
+        <div class="w-full lg:w-1/2 z-10 flex flex-col justify-center space-y-6 lg:pr-6">
+            <div class="space-y-2">
+                <span class="text-xl md:text-2xl font-light tracking-wider text-brand-textDark/60 block">Hello</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                    I'm Nelson
+                </h1>
+            </div>
+            
+            <p class="text-base md:text-lg text-brand-textDark/80 leading-relaxed font-light max-w-lg">
+                我是一個擁有 <span class="font-bold">10 年經驗的 UIUX 設計師</span> 和 <span class="font-bold">前端工程師</span>。喜歡把美學和程式結合，打造一個又一個精美且高效運作的網頁設計！
+            </p>
+            
+            <div class="flex flex-wrap gap-4 pt-4">
+                <a href="#contact" class="px-8 py-3.5 bg-brand-dark text-brand-beige font-medium rounded-full hover:bg-brand-dark/95 shadow-lg shadow-brand-dark/15 hover:shadow-xl hover:-translate-y-0.5 transition-all text-center">
+                    與我聯絡
+                </a>
+                <a href="#projects" class="px-8 py-3.5 bg-white text-brand-textDark border border-brand-dark/20 font-medium rounded-full hover:bg-brand-dark hover:text-brand-beige hover:border-brand-dark hover:-translate-y-0.5 transition-all text-center">
+                    我的履歷
+                </a>
+            </div>
+        </div>
+
+        <!-- 右側個人肖像圖與藝術框架 -->
+        <div class="w-full lg:w-1/2 relative flex justify-center items-center z-10">
+            <!-- 藝術重疊方框背景 -->
+            <div class="absolute inset-0 bg-brand-dark rounded-2xl scale-[0.98] translate-x-4 translate-y-4"></div>
+            <!-- 個人肖像 -->
+            <div class="relative w-full aspect-square md:aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl bg-zinc-100 border-4 border-white">
+                <img class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/index_person.png" alt="Nelson Portrait">
+            </div>
+        </div>
+    </section>
+
+    <!-- 服務項目 (Services Section) - 局部 overflow-hidden 確保在極端尺寸下無漏出 -->
+    <section id="services" class="relative overflow-hidden bg-brand-dark text-brand-beige py-24 px-6 md:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <p class="text-brand-accent uppercase tracking-widest text-sm mb-2 font-bold">服務項目</p>
+                <h2 class="text-4xl md:text-5xl font-black tracking-wider">SERVICES</h2>
+            </div>
+            
+            <!-- 服務網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 服務 1: 平面設計 -->
+                <div class="group bg-[#22170F] p-8 rounded-2xl flex flex-col justify-between h-[320px] hover:bg-brand-accent hover:text-brand-dark transition-all duration-500 transform hover:-translate-y-2 shadow-lg">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest opacity-60 font-semibold">GRAPHIC</span>
+                                <h3 class="text-2xl font-bold mt-1">平面設計</h3>
+                            </div>
+                            <!-- 使用 Material Icon Outlined -->
+                            <span class="material-icons-outlined text-3xl opacity-80 group-hover:opacity-100">format_color_fill</span>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed group-hover:text-brand-dark/90">
+                            從品牌識別到視覺傳達，用專業設計精準傳遞核心價值。
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="w-10 h-10 rounded-full border border-white/20 group-hover:border-brand-dark/30 flex items-center justify-center transition-colors">
+                            <span class="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 服務 2: 網頁設計 -->
+                <div class="group bg-[#22170F] p-8 rounded-2xl flex flex-col justify-between h-[320px] hover:bg-brand-accent hover:text-brand-dark transition-all duration-500 transform hover:-translate-y-2 shadow-lg">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest opacity-60 font-semibold">WEBSITE</span>
+                                <h3 class="text-2xl font-bold mt-1">網頁設計</h3>
+                            </div>
+                            <span class="material-icons-outlined text-3xl opacity-80 group-hover:opacity-100">screenshot_monitor</span>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed group-hover:text-brand-dark/90">
+                            美感與功能兼重，以 Figma 打造符合直覺與流暢度的數位體驗。
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="w-10 h-10 rounded-full border border-white/20 group-hover:border-brand-dark/30 flex items-center justify-center transition-colors">
+                            <span class="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 服務 3: 前端切版 -->
+                <div class="group bg-[#22170F] p-8 rounded-2xl flex flex-col justify-between h-[320px] hover:bg-brand-accent hover:text-brand-dark transition-all duration-500 transform hover:-translate-y-2 shadow-lg">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest opacity-60 font-semibold">FRONTEND</span>
+                                <h3 class="text-2xl font-bold mt-1">前端切版</h3>
+                            </div>
+                            <span class="material-icons-outlined text-3xl opacity-80 group-hover:opacity-100">web</span>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed group-hover:text-brand-dark/90">
+                            精準轉譯設計稿細節，建構流暢穩定的 RWD 響應式網頁。
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="w-10 h-10 rounded-full border border-white/20 group-hover:border-brand-dark/30 flex items-center justify-center transition-colors">
+                            <span class="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 服務 4: 後端開發 -->
+                <div class="group bg-[#22170F] p-8 rounded-2xl flex flex-col justify-between h-[320px] hover:bg-brand-accent hover:text-brand-dark transition-all duration-500 transform hover:-translate-y-2 shadow-lg">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest opacity-60 font-semibold">BACKEND</span>
+                                <h3 class="text-2xl font-bold mt-1">後端開發</h3>
+                            </div>
+                            <span class="material-icons-outlined text-3xl opacity-80 group-hover:opacity-100">data_table</span>
+                        </div>
+                        <p class="text-sm opacity-80 leading-relaxed group-hover:text-brand-dark/90">
+                            佈署穩定系統架構，串接安全 API 並確保數據處理無虞。
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="w-10 h-10 rounded-full border border-white/20 group-hover:border-brand-dark/30 flex items-center justify-center transition-colors">
+                            <span class="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 專案作品 (Projects Section) -->
+    <section id="projects" class="relative overflow-hidden py-24 px-6 md:px-16 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <p class="text-brand-accent uppercase tracking-widest text-sm mb-2 font-bold">專案作品</p>
+            <h2 class="text-4xl md:text-5xl font-black tracking-wider">PROJECTS</h2>
+        </div>
+
+        <!-- 專案列表 (完美 RWD 結構：桌機重疊，手機平鋪，且決不產生 X 軸溢出) -->
+        <div class="space-y-20 lg:space-y-32">
+            <!-- 專案一 -->
+            <div class="flex flex-col lg:flex-row items-center relative group">
+                <!-- 左側浮動文字卡 -->
+                <div class="project-overlap-card w-full lg:w-[48%] bg-[#FAF8F5] p-6 md:p-10 lg:p-12 rounded-2xl border border-brand-dark/10 z-20 lg:-mr-16 mb-6 lg:mb-0 transition-all duration-500 hover:shadow-2xl">
+                    <span class="text-xs text-brand-textDark/60 font-semibold tracking-wider">Oct 16, 2025</span>
+                    <div class="flex flex-wrap gap-2 mt-2 mb-4">
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">平面設計</span>
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">網頁設計</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-brand-textDark mb-4 leading-snug">品牌視覺與電商整合，多肉植物品牌電商建置</h3>
+                    <p class="text-brand-textDark/70 text-sm leading-relaxed mb-6 font-light">
+                        從品牌識別設計到 RWD 網站開發，打造療癒系植栽購物體驗。
+                    </p>
+                    <button onclick="openProjectModal('平面設計・網頁設計', '品牌視覺與電商整合，多肉植物品牌電商建置', '從品牌識別設計到 RWD 網站開發，打造療癒系植栽購物體驗。我們將大自然的平靜感轉化為數位語彙，透過揉合大地色系與極簡排版，為「PLANTIQUE LIFE」建構出專屬的視覺靈魂。在開發過程中，我們秉持對細節的極致追求，確保從品牌 Logo 到每一個組件的轉場，皆展現像素級的精準。', '植栽藝術、日系風格、暖陽視覺', 'Bootstrap、Javascript', 'https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_1.png')" class="inline-flex items-center px-6 py-3 bg-brand-dark text-brand-beige rounded-full hover:bg-brand-accent hover:text-brand-dark font-medium transition-all group-hover:scale-105 shadow-md">
+                        前往專案 <span class="material-icons-outlined text-xs ml-2">arrow_outward</span>
+                    </button>
+                </div>
+                <!-- 右側主大圖 -->
+                <div class="w-full lg:w-[62%] h-[240px] sm:h-[350px] md:h-[420px] rounded-2xl overflow-hidden shadow-xl z-10 border border-brand-dark/5">
+                    <img class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_1.png" alt="多肉植物專案">
+                </div>
+            </div>
+
+            <!-- 專案二 -->
+            <div class="flex flex-col lg:flex-row-reverse items-center relative group">
+                <!-- 右側浮動文字卡 -->
+                <div class="project-overlap-card w-full lg:w-[48%] bg-[#FAF8F5] p-6 md:p-10 lg:p-12 rounded-2xl border border-brand-dark/10 z-20 lg:-ml-16 mb-6 lg:mb-0 transition-all duration-500 hover:shadow-2xl">
+                    <span class="text-xs text-brand-textDark/60 font-semibold tracking-wider">Oct 16, 2025</span>
+                    <div class="flex flex-wrap gap-2 mt-2 mb-4">
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">平面設計</span>
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">網頁設計</span>
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">前端切版</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-brand-textDark mb-4 leading-snug">數位產品 UI/UX 設計，個人化財務視覺化軟體</h3>
+                    <p class="text-brand-textDark/70 text-sm leading-relaxed mb-6 font-light">
+                        運用數據視覺化邏輯，將複雜的財務數據轉化為直覺的操作介面。
+                    </p>
+                    <button onclick="openProjectModal('平面設計・網頁設計・前端切版', '數位產品 UI/UX 設計，個人化財務視覺化軟體', '運用數據視覺化邏輯，將複雜的財務數據轉化為直覺的操作介面。我們深入分析使用者核心行為，將複雜帳戶流與高動態報表簡化成易懂的互動元件與視覺儀表盤。', '金融科技、極簡美學、高易用性', 'Tailwind CSS、React', 'https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_2.png')" class="inline-flex items-center px-6 py-3 bg-brand-dark text-brand-beige rounded-full hover:bg-brand-accent hover:text-brand-dark font-medium transition-all group-hover:scale-105 shadow-md">
+                        前往專案 <span class="material-icons-outlined text-xs ml-2">arrow_outward</span>
+                    </button>
+                </div>
+                <!-- 左側主大圖 -->
+                <div class="w-full lg:w-[62%] h-[240px] sm:h-[350px] md:h-[420px] rounded-2xl overflow-hidden shadow-xl z-10 border border-brand-dark/5">
+                    <img class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_2.png" alt="個人財務專案">
+                </div>
+            </div>
+
+            <!-- 專案三 -->
+            <div class="flex flex-col lg:flex-row items-center relative group">
+                <!-- 左側浮動文字卡 -->
+                <div class="project-overlap-card w-full lg:w-[48%] bg-[#FAF8F5] p-6 md:p-10 lg:p-12 rounded-2xl border border-brand-dark/10 z-20 lg:-mr-16 mb-6 lg:mb-0 transition-all duration-500 hover:shadow-2xl">
+                    <span class="text-xs text-brand-textDark/60 font-semibold tracking-wider">Oct 16, 2025</span>
+                    <div class="flex flex-wrap gap-2 mt-2 mb-4">
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">前端切版</span>
+                        <span class="px-2.5 py-0.5 bg-brand-dark/5 rounded-full text-xs font-medium text-brand-dark">後端開發</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-brand-textDark mb-4 leading-snug">品牌識別與包裝設計，法式甜點品牌視覺重塑</h3>
+                    <p class="text-brand-textDark/70 text-sm leading-relaxed mb-6 font-light">
+                        以溫暖、輕盈的視覺語言，精準定位高質感甜點市場的品牌形象。
+                    </p>
+                    <button onclick="openProjectModal('前端切版・後端開發', '品牌識別與包裝設計，法式甜點品牌視覺重塑', '以溫暖、輕盈的視覺語言，精準定位高質感甜點市場的品牌形象。從線下的香氣到線上的視覺轉化，完美對接多終端 RWD 購物體驗，打造令人垂涎欲滴的甜品線上平台。', '法式浪漫、精緻典雅、溫馨和煦', 'Vue.js、Node.js', 'https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_3.png')" class="inline-flex items-center px-6 py-3 bg-brand-dark text-brand-beige rounded-full hover:bg-brand-accent hover:text-brand-dark font-medium transition-all group-hover:scale-105 shadow-md">
+                        前往專案 <span class="material-icons-outlined text-xs ml-2">arrow_outward</span>
+                    </button>
+                </div>
+                <!-- 右側主大圖 -->
+                <div class="w-full lg:w-[62%] h-[240px] sm:h-[350px] md:h-[420px] rounded-2xl overflow-hidden shadow-xl z-10 border border-brand-dark/5">
+                    <img class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_3.png" alt="甜點專案">
+                </div>
+            </div>
+        </div>
+
+        <!-- 更多專案按鈕 -->
+        <div class="flex justify-center mt-16">
+            <a href="#" class="px-8 py-3 bg-brand-dark text-brand-beige rounded-full font-semibold hover:bg-brand-dark/90 tracking-widest text-sm transition-transform hover:scale-105 shadow-md">
+                探索更多
+            </a>
+        </div>
+    </section>
+
+    <!-- 部落格文章區 (Blogs Section) -->
+    <section id="blogs" class="relative overflow-hidden bg-brand-cardBg py-24 px-6 md:px-16 border-t border-b border-brand-dark/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <p class="text-brand-accent uppercase tracking-widest text-sm mb-2 font-bold">部落格</p>
+                    <h2 class="text-4xl md:text-5xl font-black tracking-wider">BLOGS</h2>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 px-6 py-2.5 border border-brand-dark text-brand-dark rounded-full text-sm font-semibold hover:bg-brand-dark hover:text-brand-beige transition-all self-start">
+                    探索更多
+                </a>
+            </div>
+
+            <!-- 部落格網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 文章 1 -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                            <!-- 使用正確的 blog 主題圖 project_4.png -->
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_4.png" alt="Blog 1">
+                        </div>
+                        <div class="p-6 md:p-8 space-y-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">UIUX 設計</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">設計規範</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">前端技術</span>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-brand-accent transition-colors">
+                                <a href="#" class="hover:underline">10年職人手記：如何運用 Figma 與 Storybook 打造美感與邏輯兼具的企業級設計系統</a>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="px-6 md:px-8 pb-6 md:pb-8 pt-4 border-t border-brand-dark/5 flex items-center justify-between text-xs text-brand-textDark/60">
+                        <span>Oct 16, 2022</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">visibility</span> 110</span>
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">share</span> 2</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 文章 2 -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                            <!-- 使用 project_1.png 代表植感生活 -->
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_1.png" alt="Blog 2">
+                        </div>
+                        <div class="p-6 md:p-8 space-y-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">品牌設計</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">平面設計</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">UIUX 設計</span>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-brand-accent transition-colors">
+                                <a href="#" class="hover:underline">從平面識別到數位體驗：以「植感生活」為例，探討跨媒體品牌視覺在網頁上的精準轉譯</a>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="px-6 md:px-8 pb-6 md:pb-8 pt-4 border-t border-brand-dark/5 flex items-center justify-between text-xs text-brand-textDark/60">
+                        <span>Oct 16, 2022</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">visibility</span> 110</span>
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">share</span> 2</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 文章 3 -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                            <!-- 使用 project_2.png 代表 AI 與設計 -->
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_2.png" alt="Blog 3">
+                        </div>
+                        <div class="p-6 md:p-8 space-y-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">UIUX 設計</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">前端技術</span>
+                                <span class="text-xs text-brand-textDark/40">•</span>
+                                <span class="text-xs font-bold text-brand-accent tracking-wider">AI 趨勢應用</span>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold leading-snug group-hover:text-brand-accent transition-colors">
+                                <a href="#" class="hover:underline">當 AI 遇上介面設計：資深設計師如何利用生成式工具重塑前端開發工作流與視覺想像力</a>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="px-6 md:px-8 pb-6 md:pb-8 pt-4 border-t border-brand-dark/5 flex items-center justify-between text-xs text-brand-textDark/60">
+                        <span>Oct 16, 2022</span>
+                        <div class="flex items-center space-x-3">
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">visibility</span> 110</span>
+                            <span class="flex items-center"><span class="material-icons-outlined text-sm mr-1">share</span> 2</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 電子報訂閱區 (Subscription Section) -->
+    <section class="relative overflow-hidden bg-brand-dark/10 py-24 flex items-center justify-center">
+        <!-- 電子報背景圖 -->
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover opacity-20 pointer-events-none" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/subscription_bg.png" alt="Background Grid">
+        </div>
+
+        <div class="max-w-6xl w-full mx-auto px-6 md:px-16 z-10 flex flex-col md:flex-row items-center gap-12">
+            <!-- 左側大圖 -->
+            <div class="w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+                <img class="w-full h-full object-cover" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/subscription.png" alt="Subscription Illustration">
+            </div>
+
+            <!-- 右側訂閱卡片 -->
+            <div class="w-full md:w-1/2 bg-brand-dark text-brand-beige p-8 md:p-12 rounded-2xl shadow-2xl relative border border-white/10">
+                <p class="text-brand-accent text-sm font-bold tracking-widest uppercase mb-1">電子報訂閱</p>
+                <h3 class="text-3xl md:text-4xl font-extrabold tracking-wider mb-6">SUBSCRIPTION</h3>
+                <p class="text-sm opacity-80 leading-relaxed mb-8 font-light">
+                    你也正在追求美感與技術落地的完美平衡嗎？作為資深設計師兼工程師，我深知跨領域協作的痛點。訂閱電子報，我將分享如何利用 AI 工具提升產能！
+                </p>
+
+                <form id="subscribe-form" onsubmit="handleSubscribe(event)" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <input type="email" required placeholder="電子信箱" class="w-full px-5 py-3.5 rounded-full bg-white/10 text-brand-beige placeholder-white/40 border border-white/20 focus:outline-none focus:border-brand-accent text-sm transition-all">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-brand-beige text-brand-dark hover:bg-brand-accent hover:text-brand-dark font-semibold rounded-full text-sm transition-colors cursor-pointer shrink-0">
+                            送出
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡我們與頁尾區 (Contact & Footer Section) -->
+    <footer id="contact" class="bg-brand-dark text-brand-beige py-24 px-6 md:px-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 justify-between pb-16 border-b border-white/10">
+            <!-- 左側說明與社群連結 -->
+            <div class="w-full lg:w-[40%] space-y-8">
+                <div>
+                    <p class="text-brand-accent uppercase tracking-widest text-sm mb-2 font-bold">與我聯絡</p>
+                    <h2 class="text-4xl md:text-5xl font-black tracking-wider">CONTACT</h2>
+                </div>
+                <p class="text-sm opacity-80 leading-relaxed font-light">
+                    若有數位產品設計和開發相關問題，歡迎填寫右側表單，或直接與我聯絡！我會在 24 小時內回覆您。
+                </p>
+                
+                <div class="space-y-4 pt-4">
+                    <a href="mailto:service@hexschool.com" class="flex items-center space-x-3 group hover:text-brand-accent transition-colors">
+                        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-brand-accent transition-all">
+                            <span class="material-icons-outlined text-lg">drafts</span>
+                        </div>
+                        <span class="text-sm">service@hexschool.com</span>
+                    </a>
+                </div>
+
+                <!-- 社群連結圖示 -->
+                <div class="flex items-center space-x-4 pt-4">
+                    <a href="#" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-brand-dark transition-all shadow-md">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <a href="#" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-brand-dark transition-all shadow-md">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="#" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-brand-dark transition-all shadow-md">
+                        <i class="fab fa-linkedin-in text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右側輸入表單 -->
+            <div class="w-full lg:w-[55%]">
+                <form id="contact-form" onsubmit="handleContact(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider opacity-60">姓名</label>
+                            <input type="text" required class="w-full bg-transparent border-b border-white/20 focus:border-brand-accent py-2 px-1 focus:outline-none transition-all text-sm">
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider opacity-60">手機號碼</label>
+                            <input type="tel" class="w-full bg-transparent border-b border-white/20 focus:border-brand-accent py-2 px-1 focus:outline-none transition-all text-sm">
+                        </div>
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <label class="text-xs uppercase tracking-wider opacity-60">電子信箱</label>
+                        <input type="email" required class="w-full bg-transparent border-b border-white/20 focus:border-brand-accent py-2 px-1 focus:outline-none transition-all text-sm">
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <label class="text-xs uppercase tracking-wider opacity-60">備註</label>
+                        <textarea rows="4" required class="w-full bg-transparent border border-white/20 rounded-xl focus:border-brand-accent p-4 focus:outline-none transition-all text-sm resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-brand-beige text-brand-dark font-bold rounded-xl hover:bg-brand-accent hover:text-brand-dark transition-colors tracking-widest text-sm shadow-lg">
+                        送出
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row items-center justify-between text-xs opacity-50 space-y-4 md:space-y-0">
+            <span>© 2026 Nelson. All Rights Reserved.</span>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:underline">隱私權政策</a>
+                <a href="#" class="hover:underline">服務條款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 專案詳情彈窗元件 (Modal) -->
+    <div id="project-modal" class="fixed inset-0 bg-brand-dark/80 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-brand-beige text-brand-textDark max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 relative flex flex-col md:flex-row">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-brand-beige transition-colors">
+                <span class="material-icons-outlined text-sm">close</span>
+            </button>
+
+            <!-- 彈窗大圖 -->
+            <div class="w-full md:w-1/2 aspect-square md:aspect-auto bg-zinc-200">
+                <img id="modal-img" class="w-full h-full object-cover" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_1.png" alt="Project detail illustration">
+            </div>
+
+            <!-- 彈窗文字內容 -->
+            <div class="w-full md:w-1/2 p-6 md:p-10 lg:p-12 flex flex-col justify-between">
+                <div>
+                    <span id="modal-category" class="text-xs text-brand-accent font-bold tracking-widest uppercase block mb-1">UIUX / FRONTEND</span>
+                    <h4 id="modal-title" class="text-2xl font-black mb-4 leading-snug">專案主題載入中</h4>
+                    <p id="modal-desc" class="text-sm opacity-80 leading-relaxed font-light mb-6">
+                        載入專案詳細敘述中...
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-xs space-y-1 text-brand-textDark/70">
+                        <p id="modal-principles"><span class="font-bold">設計原則：</span>載入中</p>
+                        <p id="modal-tech"><span class="font-bold">開發方式：</span>載入中</p>
+                    </div>
+                    <!-- 裝飾型 project_modal_pic 呈現 -->
+                    <div class="border-t border-brand-dark/10 pt-4">
+                        <img class="w-full h-16 object-cover rounded-lg opacity-80" src="https://raw.githubusercontent.com/hexschool/2022-web-layout-training/main/2026-web-camp/project_modal_pic.png" alt="網站視覺呈現">
+                    </div>
+                    <button onclick="closeProjectModal()" class="w-full py-3 bg-brand-dark text-brand-beige rounded-xl font-semibold text-sm hover:bg-brand-accent hover:text-brand-dark transition-colors">
+                        返回專案列表
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 互動指令碼 (Script) -->
+    <script>
+        // 側邊菜單切換
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // 點擊手機導覽項目後自動關閉選單
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // 彈窗 Modal 開關控制 (資訊全動態綁定)
+        const modal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalCategory = document.getElementById('modal-category');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalImg = document.getElementById('modal-img');
+        const modalPrinciples = document.getElementById('modal-principles');
+        const modalTech = document.getElementById('modal-tech');
+
+        function openProjectModal(category, title, description, principles, tech, imgSrc) {
+            modalCategory.innerText = category;
+            modalTitle.innerText = title;
+            modalDesc.innerText = description;
+            modalPrinciples.innerHTML = `<span class="font-bold text-brand-dark">設計原則：</span>${principles}`;
+            modalTech.innerHTML = `<span class="font-bold text-brand-dark">開發方式：</span>${tech}`;
+            modalImg.src = imgSrc;
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.remove('scale-95');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.add('scale-95');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 彈窗背景點擊關閉
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeProjectModal();
+            }
+        });
+
+        // 顯示通知提示元件 (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-x-[150%]');
+            toast.classList.add('translate-x-0');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-[150%]');
+            }, 4000);
+        }
+
+        // 訂閱表單提交處理
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = event.target.querySelector('input');
+            showToast(`感謝訂閱！精選內容將發送至 ${emailInput.value}`);
+            event.target.reset();
+        }
+
+        // 聯絡表單提交處理
+        function handleContact(event) {
+            event.preventDefault();
+            showToast('表單已成功送出！Nelson 會盡快與您聯繫。');
+            event.target.reset();
+        }
+
+        // 滾動時 Header 動態效果
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'py-3');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('shadow-md', 'py-3');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>

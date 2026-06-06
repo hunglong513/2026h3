@@ -1,0 +1,74 @@
+/* ==========================================================================
+   自訂樣式設定表 - Nelson Portfolio
+   ========================================================================== */
+
+/* 1. CSS 變數定義 (與 Tailwind 品牌色高度融合) */
+:root {
+    --brand-beige: #FAF8F5;
+    --brand-dark: #1A110B;
+    --brand-accent: #F39C12;
+    --brand-text-dark: #1E120B;
+}
+
+/* 2. 網頁全域元件微調 */
+::selection {
+    background-color: var(--brand-dark);
+    color: var(--brand-beige);
+}
+
+/* 自訂舒適滾動條 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--brand-beige);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--brand-dark);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-accent);
+}
+
+/* 3. 專案重疊式卡片陰影設計 (RWD 友好無橫向溢出) */
+.project-overlap-card {
+    box-shadow: 0 10px 30px -10px rgba(26, 17, 11, 0.08);
+}
+
+/* 4. 裝飾抽象幾何圖形浮動動畫 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: float 6s ease-in-out infinite 3s;
+}
+
+.animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+}
+
+/* 5. 平滑轉場與優雅懸浮補強 */
+.group:hover .material-icons-outlined {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
